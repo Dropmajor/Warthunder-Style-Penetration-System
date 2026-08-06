@@ -1,0 +1,491 @@
+[gd_scene format=3 uid="uid://dgmas4aubgdpb"]
+
+[ext_resource type="PackedScene" uid="uid://dgobnih53q1om" path="res://Assets/Prefabs/APCRPrefab.tscn" id="3_smdy7"]
+[ext_resource type="Script" uid="uid://blycwavrhoyyq" path="res://Scripts/Camera.cs" id="4_we1jl"]
+[ext_resource type="ButtonGroup" uid="uid://bhupmw02nnv7y" path="res://Assets/Prefabs/new_button_group.tres" id="5_auxaw"]
+[ext_resource type="PackedScene" uid="uid://c76h40ev0kt8t" path="res://Assets/Prefabs/kv_1_2_7.tscn" id="9_14l1l"]
+[ext_resource type="Script" uid="uid://vej4l8x5norx" path="res://Scripts/ReplaySystem.cs" id="10_0pyiw"]
+[ext_resource type="PackedScene" uid="uid://cfupux7udssp7" path="res://Assets/Prefabs/roundPrefab.tscn" id="11_14l1l"]
+[ext_resource type="PackedScene" uid="uid://baj4p7f6uimcy" path="res://Assets/Prefabs/shrapnel.tscn" id="12_u7har"]
+[ext_resource type="Script" uid="uid://dwwmgqtasw0r4" path="res://Scripts/UIManager.cs" id="16_nlk40"]
+[ext_resource type="Texture2D" uid="uid://3fxuwpuj3c14" path="res://Assets/Prefabs/Prototype_Grid_Gray_10-512x512.png" id="17_466gm"]
+[ext_resource type="PackedScene" uid="uid://ci402im6cf0qo" path="res://Assets/Prefabs/kv_1_damage_model.tscn" id="23_kpsh6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vuu3o"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0pyiw"]
+sky_material = SubResource("ProceduralSkyMaterial_vuu3o")
+
+[sub_resource type="Environment" id="Environment_14l1l"]
+background_mode = 2
+sky = SubResource("Sky_0pyiw")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_0pyiw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14l1l"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0)
+stencil_mode = 3
+stencil_flags = 2
+stencil_compare = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_auxaw"]
+albedo_texture = ExtResource("17_466gm")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 150.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_nlk40"]
+size = Vector2(20, 20)
+orientation = 1
+
+[node name="Node3D" type="Node3D" unique_id=1590193690]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2034583875]
+environment = SubResource("Environment_14l1l")
+
+[node name="Node3D3" type="Node3D" parent="." unique_id=1635556580 node_paths=PackedStringArray("interiorStencil")]
+script = ExtResource("10_0pyiw")
+shellPrefab = ExtResource("11_14l1l")
+APCRPrefab = ExtResource("3_smdy7")
+shrapnelPrefab = ExtResource("12_u7har")
+interiorStencil = NodePath("../MeshInstance3D")
+
+[node name="Node3D" type="Node3D" parent="Node3D3" unique_id=1790600770 node_paths=PackedStringArray("caliberText", "shellCaliberSlider", "caliberTextLabel", "shellMassSlider", "massText", "shellVelocitySlider", "velocityText", "distance", "distanceText", "coreMassContainer", "coreMassSlider", "coreMassText", "heFillerContainer", "heFillerSlider", "heFillerText", "totalPenetration")]
+script = ExtResource("16_nlk40")
+caliberText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control2/RichTextLabel4")
+shellCaliberSlider = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control2/Caliber")
+caliberTextLabel = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control2/RichTextLabel7")
+shellMassSlider = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control4/Mass")
+massText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control4/RichTextLabel5")
+shellVelocitySlider = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control3/Velocity")
+velocityText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control3/RichTextLabel6")
+distance = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control/Distance")
+distanceText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control/Distance Label")
+coreMassContainer = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control6")
+coreMassSlider = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control6/coremass")
+coreMassText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control6/coreMassLabel")
+heFillerContainer = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control5")
+heFillerSlider = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control5/tntfiller")
+heFillerText = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Control5/heLabel")
+totalPenetration = NodePath("../../Node3D2/CanvasLayer/Control/VBoxContainer/Penetration")
+typeButtons = ExtResource("5_auxaw")
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=897930201 node_paths=PackedStringArray("camera", "componentCamera", "componentCameraViewport", "cameraPoint", "thicknessDisplay", "effectiveThicknessDisplay", "angleDisplay")]
+script = ExtResource("4_we1jl")
+camera = NodePath("Camera3D")
+componentCamera = NodePath("SubViewportContainer2/SubViewport2/Camera3D")
+componentCameraViewport = NodePath("SubViewportContainer2/SubViewport2")
+sensitivity = 1.0
+cameraPoint = NodePath("Marker3D")
+thicknessDisplay = NodePath("CanvasLayer/Control/RichTextLabel")
+effectiveThicknessDisplay = NodePath("CanvasLayer/Control/RichTextLabel2")
+angleDisplay = NodePath("CanvasLayer/Control/Angle")
+
+[node name="Camera3D" type="Camera3D" parent="Node3D2" unique_id=551898235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.175)
+cull_mask = 1048573
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="Node3D2" unique_id=916319926]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="SubViewport2" type="SubViewport" parent="Node3D2/SubViewportContainer2" unique_id=38086490]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1000, 512)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Node3D2/SubViewportContainer2/SubViewport2" unique_id=509616607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.17515)
+cull_mask = 1048574
+
+[node name="Marker3D" type="Marker3D" parent="Node3D2" unique_id=1809774208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.161387)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Node3D2" unique_id=488222711]
+
+[node name="Control" type="Control" parent="Node3D2/CanvasLayer" unique_id=284420628]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control" unique_id=2134229437]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Plate Thickness:
+Effective Thickness:
+Angle:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control" unique_id=904449716]
+layout_mode = 0
+offset_left = 151.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "10mm"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control" unique_id=1690268299]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 47.0
+text = "10mm"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Angle" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control" unique_id=2140726114]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 48.0
+offset_right = 200.0
+offset_bottom = 71.0
+text = "10mm"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node3D2/CanvasLayer/Control" unique_id=1092350775]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -227.0
+offset_bottom = 464.0
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=1301622827]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Node3D2/CanvasLayer/Control/VBoxContainer/HBoxContainer" unique_id=2011792071]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("5_auxaw")
+text = "AP"
+
+[node name="Button2" type="Button" parent="Node3D2/CanvasLayer/Control/VBoxContainer/HBoxContainer" unique_id=235484074]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = ExtResource("5_auxaw")
+text = "APHE
+"
+
+[node name="Button3" type="Button" parent="Node3D2/CanvasLayer/Control/VBoxContainer/HBoxContainer" unique_id=1626123924]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = ExtResource("5_auxaw")
+text = "APCR
+"
+
+[node name="Control" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=676900118]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+
+[node name="Distance" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control" unique_id=1330928130]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 151.0
+grow_vertical = 0
+max_value = 2000.0
+step = 50.0
+rounded = true
+
+[node name="RichTextLabel10" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control" unique_id=386069047]
+layout_mode = 1
+offset_right = 67.0
+offset_bottom = 23.0
+text = "Distance
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Distance Label" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control" unique_id=1195340013]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100m"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Control2" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=210966864]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+
+[node name="Caliber" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control2" unique_id=1650930690]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 151.0
+grow_vertical = 0
+min_value = 20.0
+max_value = 200.0
+value = 20.0
+rounded = true
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control2" unique_id=25291737]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Caliber"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="RichTextLabel7" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control2" unique_id=1540584008]
+layout_mode = 1
+offset_right = 55.0
+offset_bottom = 23.0
+text = "Caliber"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Control3" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=1640813466]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Velocity" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control3" unique_id=536734649]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 151.0
+grow_vertical = 0
+min_value = 100.0
+max_value = 1500.0
+value = 100.0
+rounded = true
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control3" unique_id=1573667754]
+layout_mode = 1
+offset_right = 119.0
+offset_bottom = 23.0
+text = "Muzzle Velocity
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel6" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control3" unique_id=1651329377]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Velocity
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Control4" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=1787357076]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Mass" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control4" unique_id=40013093]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 151.0
+grow_vertical = 0
+min_value = 0.5
+max_value = 30.0
+step = 0.1
+value = 1.0
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control4" unique_id=563674563]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Mass
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control4" unique_id=1104613683]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Mass
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Control6" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=1889124838]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="coremass" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control6" unique_id=1034874855]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 151.0
+grow_vertical = 0
+min_value = 0.5
+max_value = 30.0
+step = 0.1
+value = 1.0
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control6" unique_id=625500877]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Core Mass"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="coreMassLabel" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control6" unique_id=282096468]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "KG"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Control5" type="Control" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=198151883]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="tntfiller" type="HSlider" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control5" unique_id=1552346256]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = 151.0
+grow_vertical = 0
+step = 0.1
+value = 1.0
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control5" unique_id=244366635]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+text = "TNT Filler
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="heLabel" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer/Control5" unique_id=993676192]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "HE"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="Penetration" type="RichTextLabel" parent="Node3D2/CanvasLayer/Control/VBoxContainer" unique_id=989537569]
+layout_mode = 2
+text = "Penetration"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1719976675]
+transform = Transform3D(1, 0, 0, 0, 0.219642, 0.975581, 0, -0.975581, 0.219642, 0, 0, 0)
+layers = 3
+
+[node name="kv1 damage model2" parent="." unique_id=342066044 instance=ExtResource("23_kpsh6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.75221)
+
+[node name="kv1 2_8" parent="." unique_id=58713069 instance=ExtResource("9_14l1l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.279574, -0.334371)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1404246756]
+transform = Transform3D(8.25, 0, 0, 0, 8.25, 0, 0, 0, 8.25, -1.7118194, -0.57772535, 0.40946835)
+layers = 2
+mesh = SubResource("SphereMesh_0pyiw")
+surface_material_override/0 = SubResource("StandardMaterial3D_14l1l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=134212685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5175622, 0)
+material_override = SubResource("StandardMaterial3D_auxaw")
+mesh = SubResource("QuadMesh_nlk40")

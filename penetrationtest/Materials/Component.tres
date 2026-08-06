@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dx7aqhgbgf80b"]
+
+[resource]
+render_priority = 13
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0.5058824, 0.93333334, 1, 1)
+metallic = 0.25
+metallic_specular = 0.0
+roughness = 0.75
+grow_amount = 0.265
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 2
+stencil_color = Color(0.27752772, 0.27752772, 0.27752772, 1)

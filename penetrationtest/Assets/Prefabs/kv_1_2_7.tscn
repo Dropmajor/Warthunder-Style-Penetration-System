@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://c76h40ev0kt8t"]
+
+[ext_resource type="PackedScene" uid="uid://csqr1djxo1uot" path="res://Assets/Models/kv1 2.7.fbx" id="1_gtkkw"]
+[ext_resource type="Material" uid="uid://b4y251kgtumkw" path="res://Materials/KV1.tres" id="2_bs7nb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtkkw"]
+albedo_color = Color(2.64719e-07, 0.315102, 0.161176, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lb2ls"]
+
+[node name="kv1 2_7" unique_id=58713069 instance=ExtResource("1_gtkkw")]
+
+[node name="Barrel" parent="." index="0"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_011" parent="." index="1"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_010" parent="." index="2"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_009" parent="." index="3"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_008" parent="." index="4"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_007" parent="." index="5"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_006" parent="." index="6"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_005" parent="." index="7"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_004" parent="." index="8"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_003" parent="." index="9"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_002" parent="." index="10"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel_001" parent="." index="11"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_040" parent="." index="12"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_033" parent="." index="13"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_032" parent="." index="14"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_031" parent="." index="15"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_030" parent="." index="16"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_029" parent="." index="17"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_028" parent="." index="18"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_027" parent="." index="19"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="DriveWheel" parent="." index="20"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_003" parent="." index="21"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_012" parent="." index="22"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube" parent="." index="23"]
+surface_material_override/0 = SubResource("StandardMaterial3D_gtkkw")
+
+[node name="Cube_001" parent="." index="24"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_003" parent="." index="25"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_005" parent="." index="26"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_006" parent="." index="27"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_009" parent="." index="28"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cube_010" parent="." index="29"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder" parent="." index="30"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_002" parent="." index="31"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_005" parent="." index="32"]
+material_override = ExtResource("2_bs7nb")
+material_overlay = SubResource("ShaderMaterial_lb2ls")
+
+[node name="Cylinder_006" parent="." index="33"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_010" parent="." index="34"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_011" parent="." index="35"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_013" parent="." index="36"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_014" parent="." index="37"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_015" parent="." index="38"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Cylinder_016" parent="." index="39"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="Machine gune" parent="." index="40"]
+material_override = ExtResource("2_bs7nb")
+
+[node name="NurbsPath_001" parent="." index="41"]
+material_override = ExtResource("2_bs7nb")

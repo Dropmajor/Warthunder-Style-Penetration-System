@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://baj4p7f6uimcy"]
+
+[ext_resource type="Script" uid="uid://dv6ser7ob4efb" path="res://addons/TrailRenderer/Runtime/TrailRenderer.cs" id="1_k1psr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_k1psr"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p5hdp"]
+render_priority = 13
+albedo_color = Color(0.29954746, 0.29954746, 0.29954743, 1)
+
+[sub_resource type="Curve" id="Curve_ufn42"]
+_limits = [0.0, 0.2, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.015144497, 0, 1, Vector2(1, 0.015144497), 0.015144497, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40rlh"]
+render_priority = 13
+transparency = 1
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8295127, 0, 0.2712973, 1)
+
+[sub_resource type="Gradient" id="Gradient_xdest"]
+colors = PackedColorArray(1, 1, 1, 1, 0.827451, 1, 0.99607843, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" unique_id=1659224001]
+mesh = SubResource("SphereMesh_k1psr")
+surface_material_override/0 = SubResource("StandardMaterial3D_p5hdp")
+
+[node name="TrailRenderer2" type="Node3D" parent="." unique_id=1603854813]
+transform = Transform3D(-4.3711378e-08, 0.9999998, 0, -0.9999998, -4.3711378e-08, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_k1psr")
+Lifetime = 0.3
+MinVertexDistance = 0.1
+curve = SubResource("Curve_ufn42")
+alignment = 0
+material = SubResource("StandardMaterial3D_40rlh")
+colorGradient = SubResource("Gradient_xdest")
