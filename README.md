@@ -1,7 +1,13 @@
 # Warthunder-Style-Penetration-System
 A recreation of warthunders armour penetration system in godot<br/>
-At present this system supports three types of round: AP, APHE and APCR<br/>
 <img src="/Example_Gifs/AP_Example.gif"/><br/>
+## Features
+<ul>
+  <li>Support for 3 types of ammunition (AP, APHE and APCR)</li>
+  <li>Support for configurable shell settings</li>
+  <li>Ricochets</li>
+</ul>
+
 ## How It Works
 This system can be broken down into two key parts:
 <ul>
